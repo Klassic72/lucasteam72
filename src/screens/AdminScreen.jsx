@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
   TextInput, SafeAreaView, Alert,
+  KeyboardAvoidingView, Platform,
 } from 'react-native';
 import { Colors, Fonts, Radius } from '../theme';
 import { Button, Badge } from '../components/UI';
@@ -24,22 +25,24 @@ export function AdminLoginScreen({ navigation }) {
       <TouchableOpacity style={styles.backRow} onPress={() => navigation.goBack()}>
         <Text style={styles.backText}>← Back</Text>
       </TouchableOpacity>
-      <View style={styles.loginWrap}>
-        <Text style={styles.loginLogo}>🔒</Text>
-        <Text style={styles.loginTitle}>Admin Panel</Text>
-        <Text style={styles.loginSub}>MyFish Moderation Dashboard</Text>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        <View style={styles.loginWrap}>
+          <Text style={styles.loginLogo}>🔒</Text>
+          <Text style={styles.loginTitle}>Admin Panel</Text>
+          <Text style={styles.loginSub}>MyFish Moderation Dashboard</Text>
 
-        <View style={styles.loginCard}>
-          <Text style={styles.fieldLabel}>Admin Username</Text>
-          <TextInput style={styles.input} placeholder="admin@myfish.app" placeholderTextColor={Colors.text3} value={username} onChangeText={setUsername} autoCapitalize="none" />
-          <Text style={[styles.fieldLabel, { marginTop: 12 }]}>Password</Text>
-          <TextInput style={styles.input} placeholder="••••••••" placeholderTextColor={Colors.text3} secureTextEntry value={password} onChangeText={setPassword} />
-          <View style={styles.hint}>
-            <Text style={styles.hintText}>Demo: admin / myfish2025</Text>
+          <View style={styles.loginCard}>
+            <Text style={styles.fieldLabel}>Admin Username</Text>
+            <TextInput style={styles.input} placeholder="admin@myfish.app" placeholderTextColor={Colors.text3} value={username} onChangeText={setUsername} autoCapitalize="none" returnKeyType="next" />
+            <Text style={[styles.fieldLabel, { marginTop: 12 }]}>Password</Text>
+            <TextInput style={styles.input} placeholder="••••••••" placeholderTextColor={Colors.text3} secureTextEntry value={password} onChangeText={setPassword} returnKeyType="done" onSubmitEditing={handleLogin} />
+            <View style={styles.hint}>
+              <Text style={styles.hintText}>Demo: admin / myfish2025</Text>
+            </View>
+            <Button label="Sign In to Admin" onPress={handleLogin} variant="danger" size="lg" style={styles.loginBtn} />
           </View>
-          <Button label="Sign In to Admin" onPress={handleLogin} variant="danger" size="lg" style={styles.loginBtn} />
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated } from 'react-native';
 import { Colors, Fonts, Radius, Shadow } from '../theme';
 import { Avatar, VerifiedBadge, StatPill } from './UI';
@@ -6,7 +6,7 @@ import { Avatar, VerifiedBadge, StatPill } from './UI';
 export default function CatchCard({ catch: c, onUserPress }) {
   const [reactions, setReactions] = useState(c.reactions || { fire: 0, trophy: 0, comments: 0 });
   const [reacted, setReacted] = useState({});
-  const scaleAnim = new Animated.Value(1);
+  const scaleAnim = useRef(new Animated.Value(1)).current;
 
   const bump = (key) => {
     if (reacted[key]) return;
@@ -77,8 +77,8 @@ export default function CatchCard({ catch: c, onUserPress }) {
         {/* Reactions */}
         <View style={styles.reactRow}>
           <TouchableOpacity style={[styles.reactBtn, reacted.fire && styles.reactedBtn]} onPress={() => bump('fire')}>
-            <Animated.Text style={{ transform: [{ scale: reacted.fire ? scaleAnim : new Animated.Value(1) }] }}>
-              <Text style={styles.reactText}>🔥 {reactions.fire}</Text>
+            <Animated.Text style={[styles.reactText, { transform: [{ scale: scaleAnim }] }]}>
+              🔥 {reactions.fire}
             </Animated.Text>
           </TouchableOpacity>
           <TouchableOpacity style={[styles.reactBtn, reacted.trophy && styles.reactedBtn]} onPress={() => bump('trophy')}>

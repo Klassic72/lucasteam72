@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
 
   miniMap: { height: 90, backgroundColor: Colors.bg3, marginHorizontal: 16, borderRadius: Radius.lg, marginBottom: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.border, position: 'relative', overflow: 'hidden' },
   miniMapLabel: { fontFamily: Fonts.bold, fontSize: 13, color: Colors.text2 },
-  mapPins: { position: 'absolute', inset: 0 },
+  mapPins: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
   mapPin: { position: 'absolute', fontSize: 18 },
 
   partyCard: { backgroundColor: Colors.card, borderRadius: Radius.lg, marginHorizontal: 16, marginBottom: 14, padding: 14, borderWidth: 1, borderColor: Colors.border },

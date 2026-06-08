@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
   TextInput, Animated, SafeAreaView, Alert,
+  KeyboardAvoidingView, Platform,
 } from 'react-native';
 import { Colors, Fonts, Radius } from '../theme';
 import { useApp } from '../context/AppContext';
@@ -102,19 +103,20 @@ export default function LogCatchScreen({ navigation }) {
     setSelectedBait('');
   };
 
-  const scanTranslate = scanAnim.interpolate({ inputRange: [-1, 1], outputRange: ['-100%', '200%'] });
+  const scanTranslate = scanAnim.interpolate({ inputRange: [-1, 1], outputRange: [-4, 260] });
 
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backBtn}>← Back</Text>
+        <TouchableOpacity onPress={() => navigation.navigate('Feed')}>
+          <Text style={styles.backBtn}>← Feed</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Log Catch</Text>
         <View style={{ width: 60 }} />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
 
         {/* Photo Upload */}
         <TouchableOpacity
@@ -139,7 +141,7 @@ export default function LogCatchScreen({ navigation }) {
           {/* Scan line overlay */}
           {aiState === AI_STATES.scanning && (
             <View style={styles.scanOverlay} pointerEvents="none">
-              <Animated.View style={[styles.scanLine, { transform: [{ translateY: scanTranslate as any }] }]} />
+              <Animated.View style={[styles.scanLine, { transform: [{ translateY: scanTranslate }] }]} />
             </View>
           )}
         </TouchableOpacity>
@@ -245,6 +247,7 @@ export default function LogCatchScreen({ navigation }) {
           <View style={{ height: 20 }} />
         </View>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -262,7 +265,7 @@ const styles = StyleSheet.create({
   uploadTitle: { fontFamily: Fonts.extrabold, fontSize: 16, color: Colors.text, marginBottom: 4 },
   uploadSub: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.text3 },
 
-  scanOverlay: { position: 'absolute', inset: 0, overflow: 'hidden' },
+  scanOverlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden' },
   scanLine: { height: 2, backgroundColor: Colors.accent3, width: '100%', opacity: 0.8 },
 
   aiStatus: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 12, padding: 12, borderWidth: 1, marginBottom: 14 },

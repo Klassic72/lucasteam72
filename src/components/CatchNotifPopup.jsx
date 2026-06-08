@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   partyTagText: { fontFamily: Fonts.black, fontSize: 11, color: Colors.accent, backgroundColor: Colors.bg3, paddingHorizontal: 12, paddingVertical: 4, borderRadius: Radius.full, borderWidth: 1, borderColor: Colors.border2, letterSpacing: 0.5 },
 
   bannerStage: { marginHorizontal: 14, borderRadius: 16, paddingVertical: 20, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', minHeight: 160, position: 'relative', overflow: 'hidden' },
-  gridOverlay: { position: 'absolute', inset: 0, opacity: 0.06 },
+  gridOverlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.06 },
 
   petEmoji: { position: 'absolute', bottom: 16, right: 16, fontSize: 32 },
   boatArea: { position: 'absolute', bottom: 10, left: 12 },

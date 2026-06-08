@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "MyFish",
+    "slug": "myfish",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "myfish",
+    "splash": {
+      "backgroundColor": "#0a1628",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.myfish.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0a1628"
+      },
+      "package": "com.myfish.app"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow MyFish to access your photos to upload catch photos.",
+          "cameraPermission": "Allow MyFish to use your camera to photograph your catches."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow MyFish to use your location to tag catch locations."
+        }
+      ]
+    ]
+  }
+}
